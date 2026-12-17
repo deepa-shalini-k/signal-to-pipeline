@@ -1,0 +1,500 @@
+{
+  "run": {
+    "run_date": "2026-12-17",
+    "config": "config/icp.emea-life-sciences.yaml",
+    "researcher": "Claude, account-finder skill",
+    "searches": [
+      "European biotech raises Series funding December 2026",
+      "Labiotech biggest biotech funding rounds November 2026 Europe",
+      "CatalYm Series E press release Munich",
+      "EIC Accelerator selected companies November 2026 health biotech",
+      "pharma appoints Chief AI Officer 2026 Europe",
+      "biotech appoints Chief Data Officer OR Head of AI November 2026",
+      "European pharma AI partnership announced December 2026",
+      "Latent Labs AbbVie partnership December 2026",
+      "Isomorphic Labs Series C November 2026",
+      "biotech hiring machine learning or generative AI jobs Europe December 2026"
+    ],
+    "config_id": "emea-life-sciences",
+    "territory": "all"
+  },
+  "ranked": [
+    {
+      "name": "Latent Labs",
+      "website": null,
+      "score": 61,
+      "tier": "A",
+      "fit_points": 32.0,
+      "fit_notes": [
+        "tier 1 country +12",
+        "segment +14",
+        "size unknown +0",
+        "AI in core product +6"
+      ],
+      "signal_points": 28.8,
+      "motion": "new_logo",
+      "is_new": true,
+      "reason": "Funding: disclosed $25M of previously unreported funding ($75M total) (10 Dec) · + AI partnership · AI-first techbio, UK",
+      "signals": [
+        {
+          "type": "funding_round",
+          "date": "2026-12-10",
+          "date_basis": "disclosed",
+          "summary": "disclosed $25M of previously unreported funding ($75M total)",
+          "attributes": {
+            "amount": 25000000,
+            "currency": "USD",
+            "round": "undisclosed round, disclosed Dec 2026"
+          },
+          "evidence": [
+            "e4"
+          ],
+          "label": "Funding",
+          "age_days": 7,
+          "date_precision": "day",
+          "strength": 0.85,
+          "decay": 0.851,
+          "strength_note": null,
+          "raw_points": 15.907475909781,
+          "source_url": "https://dealroom.co/news/180849-deepmind-veterans-latent-labs-lands-abbvie-deal-reveals-75m-raised/",
+          "new": true,
+          "points": 15.9
+        },
+        {
+          "type": "ai_partnership",
+          "date": "2026-12-10",
+          "summary": "AI partnership with AbbVie on biologics design",
+          "attributes": {
+            "partnership_kind": "ai_platform_deal",
+            "partner": "AbbVie"
+          },
+          "evidence": [
+            "e1"
+          ],
+          "label": "AI partnership",
+          "age_days": 7,
+          "date_precision": "day",
+          "strength": 0.8,
+          "decay": 0.898,
+          "strength_note": null,
+          "raw_points": 12.928126824941318,
+          "source_url": "https://news.abbvie.com/2026-12-10-AbbVie-and-Latent-Labs-Announce-AI-Partnership-to-Advance-Design-of-Novel-Therapeutics",
+          "new": true,
+          "points": 12.9
+        }
+      ],
+      "dropped_signals": [],
+      "facts": {
+        "hq_country": {
+          "value": "GB",
+          "evidence": [
+            "e2"
+          ]
+        },
+        "segment": {
+          "value": "techbio_ai_first",
+          "evidence": [
+            "e3"
+          ]
+        },
+        "employee_band": {
+          "value": null
+        },
+        "ai_in_core_product": {
+          "value": true,
+          "evidence": [
+            "e3"
+          ]
+        },
+        "parent_company": {
+          "value": null
+        }
+      },
+      "evidence": [
+        {
+          "id": "e1",
+          "claim": "AbbVie and Latent Labs announced an AI partnership on 10 December 2026",
+          "url": "https://news.abbvie.com/2026-12-10-AbbVie-and-Latent-Labs-Announce-AI-Partnership-to-Advance-Design-of-Novel-Therapeutics",
+          "publisher": "AbbVie",
+          "published_date": "2026-12-10",
+          "retrieved_date": "2026-12-17",
+          "excerpt": "Partnership provides AbbVie scientists access to Latent Labs' frontier AI models and agents",
+          "source_type": "press_release"
+        },
+        {
+          "id": "e2",
+          "claim": "Latent Labs is UK-based",
+          "url": "https://www.indianpharmapost.com/rd/abbvie-strikes-ai-pact-with-latent-labs-to-accelerate-next-gen-drug-discovery-22631",
+          "publisher": "Indian Pharma Post",
+          "published_date": "2026-12-11",
+          "retrieved_date": "2026-12-17",
+          "excerpt": "AbbVie has joined forces with UK-based Latent Labs",
+          "source_type": "news"
+        },
+        {
+          "id": "e3",
+          "claim": "Latent Labs builds AI models that design proteins",
+          "url": "https://emergent.sh/news/abbvie-latent-labs-partner-ai-designed",
+          "publisher": "Emergent News",
+          "published_date": "2026-12-10",
+          "retrieved_date": "2026-12-17",
+          "excerpt": "Latent Labs is an AI biotechnology company that builds models for designing proteins from scratch.",
+          "source_type": "news"
+        },
+        {
+          "id": "e4",
+          "claim": "Latent Labs disclosed $25M of previously unreported funding",
+          "url": "https://dealroom.co/news/180849-deepmind-veterans-latent-labs-lands-abbvie-deal-reveals-75m-raised/",
+          "publisher": "Dealroom",
+          "published_date": "2026-12",
+          "retrieved_date": "2026-12-17",
+          "excerpt": "disclosed $25 million in previously unreported funding, bringing its total raised to $75 million",
+          "source_type": "news"
+        }
+      ]
+    },
+    {
+      "name": "CatalYm",
+      "website": null,
+      "score": 41,
+      "tier": "B",
+      "fit_points": 25.0,
+      "fit_notes": [
+        "tier 1 country +12",
+        "segment +13",
+        "size unknown +0"
+      ],
+      "signal_points": 15.6,
+      "motion": "new_logo",
+      "is_new": true,
+      "reason": "Funding: closed a €140.8M Series E (2 Dec) · Clinical-stage biotech, Germany",
+      "signals": [
+        {
+          "type": "funding_round",
+          "date": "2026-12-02",
+          "summary": "closed a €140.8M Series E",
+          "attributes": {
+            "amount": 140800000,
+            "currency": "EUR",
+            "round": "Series E"
+          },
+          "evidence": [
+            "e1",
+            "e4"
+          ],
+          "label": "Funding",
+          "age_days": 15,
+          "date_precision": "day",
+          "strength": 1.0,
+          "decay": 0.707,
+          "strength_note": null,
+          "raw_points": 15.556349186104047,
+          "source_url": "https://www.startupresearcher.com/news/catalym-raises-140-8-million-series-e",
+          "new": true,
+          "points": 15.6
+        }
+      ],
+      "dropped_signals": [],
+      "facts": {
+        "hq_country": {
+          "value": "DE",
+          "evidence": [
+            "e2"
+          ]
+        },
+        "segment": {
+          "value": "clinical_stage_biotech",
+          "evidence": [
+            "e3"
+          ]
+        },
+        "employee_band": {
+          "value": null
+        },
+        "ai_in_core_product": {
+          "value": null
+        },
+        "parent_company": {
+          "value": null
+        }
+      },
+      "evidence": [
+        {
+          "id": "e1",
+          "claim": "CatalYm raised a €140.8M Series E",
+          "url": "https://www.startupresearcher.com/news/catalym-raises-140-8-million-series-e",
+          "publisher": "Startup Researcher",
+          "published_date": "2026-12-02",
+          "retrieved_date": "2026-12-17",
+          "excerpt": "CatalYm has raised €140.8 million (US$153 million) in a Series E financing round.",
+          "source_type": "news"
+        },
+        {
+          "id": "e2",
+          "claim": "CatalYm is based in Munich and San Francisco",
+          "url": "https://www.startupresearcher.com/news/catalym-raises-140-8-million-series-e",
+          "publisher": "Startup Researcher",
+          "published_date": "2026-12-02",
+          "retrieved_date": "2026-12-17",
+          "excerpt": "CatalYm was founded in 2016 and is based in Munich and San Francisco.",
+          "source_type": "news"
+        },
+        {
+          "id": "e3",
+          "claim": "CatalYm's lead drug is entering Phase 2b studies, so it is clinical-stage",
+          "url": "https://www.startupresearcher.com/news/catalym-raises-140-8-million-series-e",
+          "publisher": "Startup Researcher",
+          "published_date": "2026-12-02",
+          "retrieved_date": "2026-12-17",
+          "excerpt": "CatalYm is now advancing the drug into multiple Phase 2b studies",
+          "source_type": "news"
+        },
+        {
+          "id": "e4",
+          "claim": "The Series E was announced on 2 December 2026",
+          "url": "https://www.securities.io/catalym-closes-140-8-million-series-e-for-visugromab-trials/",
+          "publisher": "Securities.io",
+          "published_date": "2026-12",
+          "retrieved_date": "2026-12-17",
+          "excerpt": "CatalYm announced on December 2, 2026 that it had closed a €140.8 million Series E financing",
+          "source_type": "news"
+        }
+      ]
+    },
+    {
+      "name": "Pangea Biomed",
+      "website": null,
+      "score": 36,
+      "tier": "C",
+      "fit_points": 25.0,
+      "fit_notes": [
+        "tier 2 country +8",
+        "segment +11",
+        "size unknown +0",
+        "AI in core product +6"
+      ],
+      "signal_points": 11.2,
+      "motion": "new_logo",
+      "is_new": true,
+      "reason": "Grant: selected for EIC Accelerator blended finance (ENLIGHT-DP) (16 Nov) · Diagnostics, Israel",
+      "signals": [
+        {
+          "type": "grant_award",
+          "date": "2026-11-16",
+          "summary": "selected for EIC Accelerator blended finance (ENLIGHT-DP)",
+          "attributes": {
+            "programme_tier": "eic_accelerator",
+            "programme": "EIC Accelerator"
+          },
+          "evidence": [
+            "e1",
+            "e3"
+          ],
+          "label": "Grant",
+          "age_days": 31,
+          "date_precision": "day",
+          "strength": 1.0,
+          "decay": 0.699,
+          "strength_note": null,
+          "raw_points": 11.183759473432154,
+          "source_url": "https://webgate.ec.europa.eu/circabc-ewpp/d/d/workspace/SpacesStore/20c01cdb-3f50-40ae-afd6-f75589e3e0af/download",
+          "new": true,
+          "points": 11.2
+        }
+      ],
+      "dropped_signals": [],
+      "facts": {
+        "hq_country": {
+          "value": "IL",
+          "evidence": [
+            "e2"
+          ]
+        },
+        "segment": {
+          "value": "diagnostics",
+          "evidence": [
+            "e1"
+          ]
+        },
+        "employee_band": {
+          "value": null
+        },
+        "ai_in_core_product": {
+          "value": true,
+          "evidence": [
+            "e1"
+          ]
+        },
+        "parent_company": {
+          "value": null
+        }
+      },
+      "evidence": [
+        {
+          "id": "e1",
+          "claim": "Pangea Biomed's EIC project is AI-based oncology diagnostics",
+          "url": "https://webgate.ec.europa.eu/circabc-ewpp/d/d/workspace/SpacesStore/20c01cdb-3f50-40ae-afd6-f75589e3e0af/download",
+          "publisher": "European Innovation Council",
+          "published_date": "2026-11-16",
+          "retrieved_date": "2026-12-17",
+          "excerpt": "AI-based Precision Oncology Diagnostics from Routine Pathology",
+          "source_type": "grant_database"
+        },
+        {
+          "id": "e2",
+          "claim": "Pangea Biomed is listed under Israel",
+          "url": "https://webgate.ec.europa.eu/circabc-ewpp/d/d/workspace/SpacesStore/20c01cdb-3f50-40ae-afd6-f75589e3e0af/download",
+          "publisher": "European Innovation Council",
+          "published_date": "2026-11-16",
+          "retrieved_date": "2026-12-17",
+          "excerpt": "Blended Finance www.pangeabiomed.com Israel",
+          "source_type": "grant_database"
+        },
+        {
+          "id": "e3",
+          "claim": "The EIC announced the 35 selected companies on 16 November 2026",
+          "url": "https://www.openaccessgovernment.org/european-innovation-council-selects-35-deep-tech-companies-for-major-funding-boost/216514/",
+          "publisher": "Open Access Government",
+          "published_date": "2026-11-16",
+          "retrieved_date": "2026-12-17",
+          "excerpt": "has selected 35 innovative start-ups and small and medium-sized enterprises (SMEs) for financial support",
+          "source_type": "news"
+        }
+      ]
+    },
+    {
+      "name": "Theremia",
+      "website": null,
+      "score": 31,
+      "tier": "C",
+      "fit_points": 20.0,
+      "fit_notes": [
+        "tier 1 country +12",
+        "segment +8",
+        "size unknown +0"
+      ],
+      "signal_points": 11.2,
+      "motion": "new_logo",
+      "is_new": true,
+      "reason": "Grant: selected for EIC Accelerator blended finance (PRECISION-CNS) (16 Nov) · Digital health, France",
+      "signals": [
+        {
+          "type": "grant_award",
+          "date": "2026-11-16",
+          "summary": "selected for EIC Accelerator blended finance (PRECISION-CNS)",
+          "attributes": {
+            "programme_tier": "eic_accelerator",
+            "programme": "EIC Accelerator"
+          },
+          "evidence": [
+            "e1",
+            "e3"
+          ],
+          "label": "Grant",
+          "age_days": 31,
+          "date_precision": "day",
+          "strength": 1.0,
+          "decay": 0.699,
+          "strength_note": null,
+          "raw_points": 11.183759473432154,
+          "source_url": "https://webgate.ec.europa.eu/circabc-ewpp/d/d/workspace/SpacesStore/20c01cdb-3f50-40ae-afd6-f75589e3e0af/download",
+          "new": true,
+          "points": 11.2
+        }
+      ],
+      "dropped_signals": [],
+      "facts": {
+        "hq_country": {
+          "value": "FR",
+          "evidence": [
+            "e2"
+          ]
+        },
+        "segment": {
+          "value": "digital_health",
+          "evidence": [
+            "e1"
+          ]
+        },
+        "employee_band": {
+          "value": null
+        },
+        "ai_in_core_product": {
+          "value": null
+        },
+        "parent_company": {
+          "value": null
+        }
+      },
+      "evidence": [
+        {
+          "id": "e1",
+          "claim": "Theremia's EIC project is a clinical intelligence system for CNS",
+          "url": "https://webgate.ec.europa.eu/circabc-ewpp/d/d/workspace/SpacesStore/20c01cdb-3f50-40ae-afd6-f75589e3e0af/download",
+          "publisher": "European Innovation Council",
+          "published_date": "2026-11-16",
+          "retrieved_date": "2026-12-17",
+          "excerpt": "PREcision Clinical Intelligence System for Integrated OptimisatioN in CNS",
+          "source_type": "grant_database"
+        },
+        {
+          "id": "e2",
+          "claim": "Theremia is listed under France",
+          "url": "https://webgate.ec.europa.eu/circabc-ewpp/d/d/workspace/SpacesStore/20c01cdb-3f50-40ae-afd6-f75589e3e0af/download",
+          "publisher": "European Innovation Council",
+          "published_date": "2026-11-16",
+          "retrieved_date": "2026-12-17",
+          "excerpt": "Blended Finance www.theremia.health France",
+          "source_type": "grant_database"
+        },
+        {
+          "id": "e3",
+          "claim": "The EIC announced the 35 selected companies on 16 November 2026",
+          "url": "https://www.openaccessgovernment.org/european-innovation-council-selects-35-deep-tech-companies-for-major-funding-boost/216514/",
+          "publisher": "Open Access Government",
+          "published_date": "2026-11-16",
+          "retrieved_date": "2026-12-17",
+          "excerpt": "has selected 35 innovative start-ups and small and medium-sized enterprises (SMEs) for financial support",
+          "source_type": "news"
+        }
+      ]
+    }
+  ],
+  "filtered": [
+    {
+      "name": "Isomorphic Labs",
+      "bucket": "excluded",
+      "reason": "Affiliate of a frontier-model developer. Route to partnerships, not outbound. (parent: Alphabet)"
+    },
+    {
+      "name": "Windward Bio",
+      "bucket": "needs_verification",
+      "reason": "HQ country not sourced, so territory can't be checked"
+    },
+    {
+      "name": "Lundbeck",
+      "bucket": "stale",
+      "reason": "data_ai_leader_hire: 282 days old, window is 90"
+    },
+    {
+      "name": "CellCentric",
+      "bucket": "stale",
+      "reason": "funding_round: 225 days old, window is 75"
+    },
+    {
+      "name": "Selvita",
+      "bucket": "needs_verification",
+      "reason": "e1: missing published_date; signal 1 (ai_job_postings): no date, so freshness can't be checked"
+    },
+    {
+      "name": "Asgard Therapeutics",
+      "bucket": "below_min_score",
+      "reason": "score 23 < 30"
+    },
+    {
+      "name": "Neumirna Therapeutics",
+      "bucket": "below_min_score",
+      "reason": "score 23 < 30"
+    }
+  ]
+}

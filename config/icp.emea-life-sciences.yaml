@@ -1,0 +1,218 @@
+# Ideal-customer profile: EMEA life sciences, for Claude Enterprise, Claude Code and the Claude API.
+#
+# Everything a BDR would tune lives here, not in a prompt: territory, segments, signal weights,
+# freshness windows, exclusions and personas. The skills read this file, and the scoring script
+# turns it into points. Change a number here and the ranking changes the same way every time.
+
+config_id: emea-life-sciences
+version: 1
+entity_type: company          # what one "account" is
+seller:
+  name: Anthropic
+  offerings: [Claude Enterprise, Claude Code, Claude API]
+
+# ---------------------------------------------------------------- territory
+geography:
+  points_by_tier: {1: 12, 2: 8, 3: 4}
+  tiers:
+    1: [GB, IE, DE, CH, NL, BE, DK, SE, FR]
+    2: [AT, NO, FI, ES, IT, IL, PL, PT, CZ]
+    3: [AE, SA, QA, ZA, EE, LT, LV, HU, GR, RO, TR, SI, SK, HR, LU, IS, EG, MA, KE, NG]
+  # Hard exclusion. Check this against current sanctions guidance before every quarter.
+  excluded_countries: [RU, BY]
+  # Optional sub-territories: run with --territory dach to score only those countries.
+  territories:
+    dach: [DE, AT, CH]
+    uki: [GB, IE]
+    nordics: [DK, SE, NO, FI, IS]
+    benelux: [NL, BE, LU]
+    southern_europe: [FR, ES, IT, PT]
+
+# ---------------------------------------------------------------- firmographic fit (max 40)
+fit:
+  segment_points:
+    large_pharma: 16
+    mid_cap_biopharma: 16
+    techbio_ai_first: 14
+    cro_cdmo: 14
+    clinical_stage_biotech: 13
+    life_science_tools: 12
+    diagnostics: 11
+    preclinical_biotech: 9
+    medtech: 9
+    digital_health: 8
+  segment_labels:
+    large_pharma: Large pharma
+    mid_cap_biopharma: Mid-cap biopharma
+    techbio_ai_first: AI-first techbio
+    cro_cdmo: CRO / CDMO
+    clinical_stage_biotech: Clinical-stage biotech
+    life_science_tools: Life-science tools
+    diagnostics: Diagnostics
+    preclinical_biotech: Preclinical biotech
+    medtech: Medtech
+    digital_health: Digital health
+  employee_band_points:     # unknown size scores 0; it is never estimated
+    "1-50": 1
+    "51-200": 4
+    "201-1000": 6
+    "1001-5000": 6
+    "5000+": 5              # often already owned by an enterprise AE: check before outreach
+  ai_in_core_product_points: 6   # the company's own product or platform is AI
+
+# ---------------------------------------------------------------- buying signals (max 60)
+# weight:          points for one full-strength signal on the day it happened
+# freshness_days:  older signals are dropped, not down-weighted
+# half_life_days:  points halve every half-life (recency decay)
+# A second signal of the same type counts at 50%; the total is capped at 60.
+signals:
+  funding_round:
+    label: Funding
+    weight: 22
+    freshness_days: 75
+    half_life_days: 30
+    strength:
+      by: amount_eur
+      bands: [[0, 0.4], [5_000_000, 0.6], [20_000_000, 0.85], [75_000_000, 1.0], [250_000_000, 1.1]]
+    includes: [seed, series A-F, growth, IPO, follow-on, venture debt over EUR 20M]
+
+  grant_award:
+    label: Grant
+    weight: 16
+    freshness_days: 120     # grant lists publish slowly, so the window is wider
+    half_life_days: 60
+    strength:
+      by: programme_tier
+      values: {eic_accelerator: 1.0, horizon_europe_consortium: 0.8, ihi_project: 0.8, national_grant: 0.6}
+
+  data_ai_leader_hire:
+    label: New data/AI leader
+    weight: 20
+    freshness_days: 90      # a new leader's first 90 days is when tools get chosen
+    half_life_days: 45
+    strength:
+      by: seniority
+      values: {c_level: 1.0, vp_or_head: 0.8, director: 0.5}
+    roles: [Chief AI Officer, Chief Data Officer, Chief Digital Officer, CIO, CTO, VP Data Science, Head of AI, Head of R&D Informatics]
+
+  ai_job_postings:
+    label: AI hiring
+    weight: 12
+    freshness_days: 45
+    half_life_days: 21
+    strength:
+      by: open_roles
+      bands: [[1, 0.5], [2, 0.8], [5, 1.1]]
+    keywords: [LLM, generative AI, GenAI, machine learning engineer, AI engineer, agentic, prompt, MLOps]
+    rule: An undated posting can't be aged, so it is rejected, not guessed.
+
+  ai_partnership:
+    label: AI partnership
+    weight: 18
+    freshness_days: 90
+    half_life_days: 45
+    strength:
+      by: partnership_kind
+      values: {deploys_ai_vendor: 1.0, ai_platform_deal: 0.8, data_partnership: 0.6}
+
+  expansion_or_ma:
+    label: Expansion / M&A
+    weight: 8
+    freshness_days: 90
+    half_life_days: 45
+    strength: {by: none}
+
+signal_cap: 60
+
+# ---------------------------------------------------------------- output
+tiers: {A: 55, B: 40}       # score >= A is tier A, >= B is tier B, else C
+report:
+  max_accounts: 10
+  min_score: 30
+
+# Approximate planning rates, only used to put an amount into a band.
+# USD rate implied by CatalYm's release (EUR 140.8M = USD 153M).
+fx_to_eur: {EUR: 1.0, USD: 0.92, GBP: 1.17, CHF: 1.05, DKK: 0.134, SEK: 0.088, NOK: 0.086}
+
+# ---------------------------------------------------------------- exclusions and routing
+exclusions:
+  parent_in: [Alphabet, Google, OpenAI, Meta, xAI]
+  reason: Affiliate of a frontier-model developer. Route to partnerships, not outbound.
+
+# Accounts that already use Claude are not excluded. They go to an expansion motion instead
+# of new-logo outreach, because the job is to find new use cases inside them.
+known_relationships:
+  - name: Novo Nordisk
+    motion: expansion
+    evidence:
+      url: https://www.euronews.com/2026/09/16/danish-pharma-giant-novo-to-use-anthropics-claude-to-advance-ai-drug-discovery
+      published_date: "2026-09-16"
+      excerpt: The pharmaceutical giant will use Anthropic's models and Claude Science
+  - name: Bristol Myers Squibb
+    motion: expansion
+    evidence:
+      url: https://www.euronews.com/2026/09/16/danish-pharma-giant-novo-to-use-anthropics-claude-to-advance-ai-drug-discovery
+      published_date: "2026-09-16"
+      excerpt: a collaboration with Bristol Myers Squibb to deploy Claude
+
+# ---------------------------------------------------------------- where to look (skill 1)
+sources:
+  funding_round:
+    - {name: Labiotech monthly funding round-ups, url: "https://www.labiotech.eu/tag/funding"}
+    - {name: Fierce Biotech fundraising tracker, url: "https://www.fiercebiotech.com/biotech/fierce-biotech-fundraising-tracker-26"}
+    - {name: European Biotechnology, url: "https://european-biotechnology.com/tag/series-a"}
+    - {name: Tech.eu biotech, url: "https://tech.eu/on/biotech"}
+    - {name: Company newsrooms and wire services, url: "https://www.businesswire.com"}
+  grant_award:
+    - {name: EIC Accelerator results, url: "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en"}
+    - {name: Innovative Health Initiative projects, url: "https://www.ihi.europa.eu/"}
+    - {name: CORDIS (Horizon Europe projects), url: "https://cordis.europa.eu/"}
+    - {name: UKRI Gateway to Research, url: "https://gtr.ukri.org/"}
+    - {name: Enterprise Ireland news, url: "https://www.enterprise-ireland.com/en/news"}
+  data_ai_leader_hire:
+    - {name: pharmaphorum Changing Faces, url: "https://pharmaphorum.com/rd/changing-faces-pharma-and-biotech-hires-november-2026"}
+    - {name: Fierce Biotech Chutes & Ladders, url: "https://www.fiercebiotech.com/"}
+    - {name: CDO Magazine leadership moves, url: "https://www.cdomagazine.tech/"}
+    - {name: Company press releases, url: "https://www.businesswire.com"}
+  ai_job_postings:
+    - {name: Company careers pages (Greenhouse, Lever, Workday), url: "https://job-boards.eu.greenhouse.io/"}
+    - {name: EuroScienceJobs, url: "https://www.eurosciencejobs.com/"}
+  ai_partnership:
+    - {name: European Pharmaceutical Review, url: "https://www.europeanpharmaceuticalreview.com/"}
+    - {name: pharmaphorum digital, url: "https://pharmaphorum.com/digital"}
+    - {name: Company newsrooms, url: "https://www.businesswire.com"}
+  never_use:
+    - LinkedIn personal profiles or any scraped personal data
+    - paywalled text you can't link to
+    - AI-generated summaries without the original source
+
+# ---------------------------------------------------------------- personas (skills 2 and 4)
+personas:
+  - id: cio_cdto
+    titles: [CIO, Chief Digital & Technology Officer, VP IT]
+    cares_about: [enterprise rollout, security and data residency, GxP and audit, total cost of AI tools]
+    likely_fit: [Claude Enterprise]
+  - id: chief_ai_data
+    titles: [Chief AI Officer, Chief Data Officer, Head of AI, VP Data Science]
+    cares_about: [moving pilots to production, evals and governance, agent platforms]
+    likely_fit: [Claude API, Claude Enterprise]
+  - id: rd_informatics
+    titles: [Head of R&D Informatics, Head of Research IT, Director Scientific Computing]
+    cares_about: [ELN/LIMS data, literature and omics analysis, scientist adoption]
+    likely_fit: [Claude Enterprise, Claude Code, Claude API]
+  - id: clinical_ops
+    titles: [Head of Clinical Operations, VP Clinical Development, Head of Medical Writing]
+    cares_about: [protocol and CSR drafting, site and vendor documents, trial timelines]
+    likely_fit: [Claude Enterprise]
+  - id: regulatory
+    titles: [Head of Regulatory Affairs, Regulatory Operations Lead]
+    cares_about: [submission dossiers, health-authority queries, consistency across documents]
+    likely_fit: [Claude Enterprise]
+  - id: engineering
+    titles: [VP Engineering, Head of Software, Head of Platform]
+    cares_about: [shipping speed, code quality, small teams doing more]
+    likely_fit: [Claude Code, Claude API]
+  - id: commercial_ops
+    titles: [Head of Commercial Excellence, Commercial Operations Director]
+    cares_about: [launch readiness, field enablement, market access content]
+    likely_fit: [Claude Enterprise]
